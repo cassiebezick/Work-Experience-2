@@ -17,8 +17,18 @@ export default function Dialog({ title, onClose, children, footer }) {
   }, [onClose])
 
   useEffect(() => {
+    const previouslyFocused = document.activeElement
+
     const first = panelRef.current && panelRef.current.querySelector('input, select, button')
     if (first) first.focus()
+
+    return () => {
+      console.log('Dialog cleanup: restoring focus to', previouslyFocused)
+
+      if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected) {
+        previouslyFocused.focus()
+      }
+    }
   }, [])
 
   return (
