@@ -23,9 +23,7 @@ export default function Dialog({ title, onClose, children, footer }) {
     if (first) first.focus()
 
     return () => {
-      console.log('Dialog cleanup: restoring focus to', previouslyFocused)
-
-      if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected) {
+        if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected) {
         previouslyFocused.focus()
       }
     }
