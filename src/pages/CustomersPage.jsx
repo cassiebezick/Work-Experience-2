@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import _ from 'lodash'
 import Badge from '../components/Badge'
@@ -20,6 +20,17 @@ const SORTERS = {
 
 export default function CustomersPage() {
   const { api } = useOutletContext()
+  
+    const previousApi = useRef(api)
+
+    useEffect(() => {
+      console.log(
+        "Is this the same API object?",
+        Object.is(previousApi.current, api)
+      )
+
+      previousApi.current = api
+    })
   console.log("CustomersPage rendered")
   const [rows, setRows] = useState([])
   const [loading, setLoading] = useState(true)
