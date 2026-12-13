@@ -47,6 +47,16 @@ export default function CustomersPage() {
   const visible = rows
     .filter((row) => status === 'all' || row.status === status)
     .sort(SORTERS[sortKey])
+  
+  function handleCustomerUpdate(updatedCustomer) {
+    setRows((previousRows) =>
+      previousRows.map((row) =>
+        row.id === updatedCustomer.id
+          ? updatedCustomer
+          : row
+      )
+    )
+  }
 
   return (
     <div className="page">
@@ -117,7 +127,14 @@ export default function CustomersPage() {
         )}
       </div>
 
-      {editing && <PlanEditorDialog customer={editing} api={api} onClose={() => setEditing(null)} />}
+      {editing && (
+        <PlanEditorDialog 
+          customer={editing} 
+          api={api} 
+          onClose={() => setEditing(null)} 
+          onSave={handleCustomerUpdate}
+          />
+      )}
     </div>
   )
 }
