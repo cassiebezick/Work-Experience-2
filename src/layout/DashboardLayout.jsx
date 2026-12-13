@@ -33,17 +33,10 @@ export default function DashboardLayout() {
     }
   }, [account])
 
-  console.log("DashboardLayout rendered", {
-  account,
-  collapsed,
-  api
-})
-
   useEffect(() => {
     let cancelled = false
     api.get('/api/me').then((user) => {
-    console.log("User information received", user)
-
+  
     if (!cancelled) setMe(user)
   })
 

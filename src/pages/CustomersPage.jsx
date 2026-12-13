@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import _ from 'lodash'
 import Badge from '../components/Badge'
@@ -20,18 +20,6 @@ const SORTERS = {
 
 export default function CustomersPage() {
   const { api } = useOutletContext()
-  
-    const previousApi = useRef(api)
-
-    useEffect(() => {
-      console.log(
-        "Is this the same API object?",
-        Object.is(previousApi.current, api)
-      )
-
-      previousApi.current = api
-    })
-  console.log("CustomersPage rendered")
   const [rows, setRows] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -53,13 +41,22 @@ export default function CustomersPage() {
   }
 
   useEffect(() => {
-    console.log("Customers useEffect executed", api)
     load()
   }, [api])
 
   const visible = rows
     .filter((row) => status === 'all' || row.status === status)
     .sort(SORTERS[sortKey])
+  
+  function handleCustomerUpdate(updatedCustomer) {
+    setRows((previousRows) =>
+      previousRows.map((row) =>
+        row.id === updatedCustomer.id
+          ? updatedCustomer
+          : row
+      )
+    )
+  }
 
   return (
     <div className="page">
@@ -130,7 +127,14 @@ export default function CustomersPage() {
         )}
       </div>
 
-      {editing && <PlanEditorDialog customer={editing} api={api} onClose={() => setEditing(null)} />}
+      {editing && 
+        <PlanEditorDialog 
+          customer={editing} 
+          api={api} 
+          onClose={() => setEditing(null)} 
+          onSave={handleCustomerUpdate}
+          />
+      }
     </div>
   )
 }
