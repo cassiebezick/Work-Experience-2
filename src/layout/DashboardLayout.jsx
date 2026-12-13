@@ -31,11 +31,20 @@ export default function DashboardLayout() {
     patch: (path, body) => client.patch(path, body),
   }
 
+  console.log("DashboardLayout rendered", {
+  account,
+  collapsed,
+  api
+})
+
   useEffect(() => {
     let cancelled = false
     api.get('/api/me').then((user) => {
-      if (!cancelled) setMe(user)
-    })
+    console.log("User information received", user)
+
+    if (!cancelled) setMe(user)
+  })
+
     return () => {
       cancelled = true
     }

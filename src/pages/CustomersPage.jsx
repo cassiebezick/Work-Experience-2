@@ -20,6 +20,7 @@ const SORTERS = {
 
 export default function CustomersPage() {
   const { api } = useOutletContext()
+  console.log("CustomersPage rendered")
   const [rows, setRows] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -41,6 +42,7 @@ export default function CustomersPage() {
   }
 
   useEffect(() => {
+    console.log("Customers useEffect executed", api)
     load()
   }, [api])
 
