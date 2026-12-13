@@ -36,9 +36,8 @@ export default function DashboardLayout() {
   useEffect(() => {
     let cancelled = false
     api.get('/api/me').then((user) => {
-  
-    if (!cancelled) setMe(user)
-  })
+      if (!cancelled) setMe(user)
+    })
 
     return () => {
       cancelled = true

@@ -127,14 +127,14 @@ export default function CustomersPage() {
         )}
       </div>
 
-      {editing && 
+      {editing && (
         <PlanEditorDialog 
           customer={editing} 
           api={api} 
           onClose={() => setEditing(null)} 
           onSave={handleCustomerUpdate}
           />
-      }
+      )}
     </div>
   )
 }

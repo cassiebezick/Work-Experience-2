@@ -31,7 +31,6 @@ export default function PlanEditorDialog({ customer, api, onClose, onSave }) {
 
     onSave(updatedCustomer)
     onClose()
-    
     } catch (err) {
       setError(err.message)
       setSaving(false)
