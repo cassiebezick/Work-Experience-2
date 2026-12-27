@@ -60,6 +60,8 @@ function splitMessage(message, actor) {
 }
 
 export default function EventRow({ event, compact }) {
+  console.log("EventRow rendered")
+  
   const date = new Date(event.timestamp)
   const meta = describeType(event.type)
   const [actor, rest] = splitMessage(event.message, event.actor)

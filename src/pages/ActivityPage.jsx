@@ -6,15 +6,13 @@ import ActivityFeed from './activity/ActivityFeed'
 import { EVENT_TYPES } from './activity/eventTypes'
 import { formatNumber } from '../utils/format'
 
-const SEARCH_DELAY_MS = 250
+
 
 export default function ActivityPage() {
   const { api, account } = useOutletContext()
   const [events, setEvents] = useState([])
   const [loading, setLoading] = useState(true)
-  const [query, setQuery] = useState('')
-  const [appliedQuery, setAppliedQuery] = useState('')
-  const [type, setType] = useState('all')
+
   const [density, setDensity] = useState('comfortable')
 
   useEffect(() => {
@@ -30,11 +28,7 @@ export default function ActivityPage() {
     }
   }, [account])
 
-  // Apply the search a beat after the last keystroke rather than on every one.
-  useEffect(() => {
-    const timer = setTimeout(() => setAppliedQuery(query), SEARCH_DELAY_MS)
-    return () => clearTimeout(timer)
-  }, [query])
+
 
   const needle = appliedQuery.trim().toLowerCase()
   const filtered = events.filter((event) => {
