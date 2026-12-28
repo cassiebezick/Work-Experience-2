@@ -20,7 +20,6 @@ export default function ActivityFeed({ events, compact, loading }) {
   const total = events.length;
 
   const filtered = useMemo(() => {
-    console.log('Filtering events')
     const needle = appliedQuery.trim().toLowerCase();
 
     return events.filter((event) => {
