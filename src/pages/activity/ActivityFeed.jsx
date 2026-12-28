@@ -31,14 +31,7 @@ export default function ActivityFeed({ events, compact, loading }) {
     );
   });
 
-  if (events.length === 0) {
-    return (
-      <EmptyState
-        title="No matching events"
-        body={`Nothing in the last ${total} events matches your filters.`}
-      />
-    );
-  }
+
 
   return (
     <>
@@ -51,7 +44,7 @@ export default function ActivityFeed({ events, compact, loading }) {
           onChange={(e) => setQuery(e.target.value)}
           aria-label="Search activity"
         />
-        
+
         <div className="chips">
           <button
             type="button"
@@ -76,24 +69,24 @@ export default function ActivityFeed({ events, compact, loading }) {
       <div className="card">
         {loading ? (
           <TableSkeleton rows={12} columns={3} />
-        ) : (
-          <ActivityFeed
-            events={filtered}
-            compact={density === "compact"}
-            total={events.length}
+        ) : filtered.length === 0 ? (
+          <EmptyState
+            title="No matching events"
+            body={`Nothing in the last ${total} events matches your filters.`}
           />
-        )}
-      </div>
+        ) : (
+          <div className={`feed ${compact ? "feed--compact" : ""}`}>
+            <div className="feed__summary">
+              Showing {filtered.length} of {total}
+            </div>
 
-      <div className={`feed ${compact ? "feed--compact" : ""}`}>
-        <div className="feed__summary">
-          Showing {events.length} of {total}
-        </div>
-        <ul className="feed__list">
-          {events.map((event) => (
-            <EventRow key={event.id} event={event} compact={compact} />
-          ))}
-        </ul>
+            <ul className="feed__list">
+              {filtered.map((event) => (
+                <EventRow key={event.id} event={event} compact={compact} />
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </>
   );

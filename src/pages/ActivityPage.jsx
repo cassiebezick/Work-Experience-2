@@ -30,7 +30,7 @@ export default function ActivityPage() {
   }
 
   return (
-    <>
+
       <div className="page">
         <PageHeader
           title="Activity"
@@ -73,13 +73,13 @@ export default function ActivityPage() {
             </div>
           ))}
         </div>
+
+        <ActivityFeed
+          events={events}
+          compact={density === "compact"}
+          loading={loading}
+        />
       </div>
 
-      <ActivityFeed
-        events={events}
-        compact={density === "compact"}
-        loading={loading}
-      />
-    </>
   );
 }
