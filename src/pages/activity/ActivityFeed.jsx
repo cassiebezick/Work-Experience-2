@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import EventRow from "./EventRow";
 import EmptyState from "../../components/EmptyState";
 import { TableSkeleton } from "../../components/Skeleton";
@@ -19,19 +19,22 @@ export default function ActivityFeed({ events, compact, loading }) {
 
   const total = events.length;
 
-  const needle = appliedQuery.trim().toLowerCase();
+  const filtered = useMemo(() => {
+    console.log('Filtering events')
+    const needle = appliedQuery.trim().toLowerCase();
 
-  const filtered = events.filter((event) => {
-    if (type !== "all" && event.type !== type) return false;
-    if (!needle) return true;
-    return (
-      event.message.toLowerCase().includes(needle) ||
-      event.actor.toLowerCase().includes(needle) ||
-      event.target.toLowerCase().includes(needle)
-    );
-  });
+    return events.filter((event) => {
+      if (type !== "all" && event.type !== type) return false;
 
+      if (!needle) return true;
 
+      return (
+        event.message.toLowerCase().includes(needle) ||
+        event.actor.toLowerCase().includes(needle) ||
+        event.target.toLowerCase().includes(needle)
+      );
+    });
+  }, [events, appliedQuery, type]);
 
   return (
     <>
